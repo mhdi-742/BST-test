@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.0 on win32)" generated="2026-12-01T22:01:21.075325" rpa="false" schemaversion="5">
+<suite id="s1" name="BST test" source="C:\Users\mh742\Desktop\BST test">
+<suite id="s1-s1" name="Tests" source="C:\Users\mh742\Desktop\BST test\tests">
+<suite id="s1-s1-s1" name="Subscription Selection Tests" source="C:\Users\mh742\Desktop\BST test\tests\subscription_selection_tests.robot">
+<test id="s1-s1-s1-t1" name="TC_18406574_01 Verify App Skips Seat Claim API Call When Guest Access Is Selected On R2 Screen For Single-Subscription User" line="11">
+<kw name="Application Should Be Installed And Launched" owner="common_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.151172" level="INFO">[PRE-REQ] Verify 'Guidanz Diagnostic Toolkit' is installed and launched on the device.</msg>
+<arg>[PRE-REQ] Verify '${app_name}' is installed and launched on the device.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.151172" elapsed="0.000000"/>
+</kw>
+<doc>Pre-requisite: Verifies that the Guidanz PC application is installed and launched on the device.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.150172" elapsed="0.001000"/>
+</kw>
+<kw name="Internet Connection Should Be Available" owner="common_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.152172" level="INFO">[PRE-REQ] Verify active internet connection is available.</msg>
+<arg>[PRE-REQ] Verify active internet connection is available.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.152172" elapsed="0.000000"/>
+</kw>
+<doc>Pre-requisite: Verifies that an active internet connection is available on the device.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.152172" elapsed="0.000000"/>
+</kw>
+<kw name="Start API Call Monitoring" owner="common_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.153171" level="INFO">[SETUP] Start monitoring application network/API calls.</msg>
+<arg>[SETUP] Start monitoring application network/API calls.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.153171" elapsed="0.000000"/>
+</kw>
+<doc>Hook to begin capturing/monitoring outbound API calls (e.g., Concurrent List API, Seat Claim API).</doc>
+<status status="PASS" start="2026-12-01T22:01:21.153171" elapsed="0.000000"/>
+</kw>
+<kw name="User Should Be On B1g Sign On Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.154172" level="INFO">[PRE-REQ] Verify user is on 'B1g - Sign On Screen'.</msg>
+<arg>[PRE-REQ] Verify user is on '${SCREEN_B1G}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.154172" elapsed="0.000000"/>
+</kw>
+<doc>Pre-requisite: Verifies the user is currently on the B1g (Sign on to Guidanz) screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.154172" elapsed="0.000000"/>
+</kw>
+<kw name="Ensure Global Region Is Selected On B1g Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.155171" level="INFO">[PRE-REQ] Ensure region 'Cummins Global' is selected on 'B1g - Sign On Screen'.</msg>
+<arg>[PRE-REQ] Ensure region '${expected_region}' is selected on '${SCREEN_B1G}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.155171" elapsed="0.000000"/>
+</kw>
+<arg>${REGION_GLOBAL}</arg>
+<doc>Pre-requisite: Verifies that the Global region is selected on the B1g screen;
+switches to Global region via 'Change region' if another region is active.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.154172" elapsed="0.000999"/>
+</kw>
+<kw name="Select Sign On Method On B1g Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.156171" level="INFO">[ACTION] Select 'Email' sign-on method on 'B1g - Sign On Screen'.</msg>
+<arg>[ACTION] Select '${sign_on_method}' sign-on method on '${SCREEN_B1G}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.156171" elapsed="0.000000"/>
+</kw>
+<arg>${SIGN_ON_METHOD}</arg>
+<doc>Selects the specified sign-on method (Email, Corporate, or Legacy Email)
+on the B1g screen to navigate to the B1h1 login screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.155171" elapsed="0.001000"/>
+</kw>
+<kw name="Verify B1h1 Login Screen Is Displayed" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.157173" level="INFO">[VERIFY] Verify 'B1h1 - Login Screen' is displayed.</msg>
+<arg>[VERIFY] Verify '${SCREEN_B1H1}' is displayed.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.157173" elapsed="0.000000"/>
+</kw>
+<doc>Verifies that the application navigated to the B1h1 login screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.156171" elapsed="0.001002"/>
+</kw>
+<kw name="Enter Credentials And Select Login On B1h1 Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.158181" level="INFO">[ACTION] Enter username '&lt;single_sub_user@example.com&gt;' and password on 'B1h1 - Login Screen' (single subscription, no local SeatReservationId).</msg>
+<arg>[ACTION] Enter username '${username}' and password on '${SCREEN_B1H1}' (single subscription, no local SeatReservationId).</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.158181" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.159171" level="INFO">[ACTION] Select 'Login' button on 'B1h1 - Login Screen'.</msg>
+<arg>[ACTION] Select 'Login' button on '${SCREEN_B1H1}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.158181" elapsed="0.000990"/>
+</kw>
+<arg>${SINGLE_SUB_USERNAME}</arg>
+<arg>${SINGLE_SUB_PASSWORD}</arg>
+<doc>Enters username and password on the B1h1 screen and selects Login.
+For seat-claim skip testing, use credentials with a single subscription
+and no locally allocated SeatReservationId.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.158181" elapsed="0.000990"/>
+</kw>
+<kw name="Verify Concurrent List API Is Triggered" owner="auth_subscription_keywords">
+<kw name="Verify API Call Was Triggered" owner="common_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.160172" level="INFO">[VERIFY] Assert 'Concurrent List API' call was triggered.</msg>
+<arg>[VERIFY] Assert '${api_name}' call was triggered.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.160172" elapsed="0.000000"/>
+</kw>
+<arg>${API_CONCURRENT_LIST}</arg>
+<doc>Verifies that the specified API endpoint was invoked by the application.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.159171" elapsed="0.001001"/>
+</kw>
+<doc>Verifies that the application triggers the Concurrent List API after login.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.159171" elapsed="0.001001"/>
+</kw>
+<kw name="Verify B29 Concurrent Login Alert Dialog Is Displayed" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.161172" level="INFO">[VERIFY] Verify 'B29 - Concurrent Login Alert' dialog is displayed.</msg>
+<arg>[VERIFY] Verify '${DIALOG_B29}' dialog is displayed.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.161172" elapsed="0.000000"/>
+</kw>
+<doc>Verifies that the B29 Concurrent Login Alert dialog is displayed.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.160172" elapsed="0.001000"/>
+</kw>
+<kw name="Select Sign In Anyway On B29 Dialog" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.162172" level="INFO">[ACTION] Select 'Sign in Anyway' on 'B29 - Concurrent Login Alert'.</msg>
+<arg>[ACTION] Select 'Sign in Anyway' on '${DIALOG_B29}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.162172" elapsed="0.000000"/>
+</kw>
+<doc>Selects the 'Sign in Anyway' option on the B29 Concurrent Login Alert dialog.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.161172" elapsed="0.001000"/>
+</kw>
+<kw name="Verify B7a Enter PIN Screen Is Displayed" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.163172" level="INFO">[VERIFY] Verify 'B7a - Enter PIN Screen' is displayed.</msg>
+<arg>[VERIFY] Verify '${SCREEN_B7A}' is displayed.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.163172" elapsed="0.000000"/>
+</kw>
+<doc>Verifies that the application navigates to the B7a (Enter PIN) screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.162172" elapsed="0.001000"/>
+</kw>
+<kw name="Enter PIN On B7a Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.164171" level="INFO">[ACTION] Enter PIN on 'B7a - Enter PIN Screen'.</msg>
+<arg>[ACTION] Enter PIN on '${SCREEN_B7A}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.164171" elapsed="0.000000"/>
+</kw>
+<arg>${USER_PIN}</arg>
+<doc>Enters a valid PIN (6-16 digits meeting PIN complexity rules) on the B7a screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.163172" elapsed="0.000999"/>
+</kw>
+<kw name="Confirm PIN On B7b Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.165172" level="INFO">[ACTION] Confirm PIN on 'B7b - Confirm PIN Screen'.</msg>
+<arg>[ACTION] Confirm PIN on '${SCREEN_B7B}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.165172" elapsed="0.000000"/>
+</kw>
+<arg>${USER_PIN}</arg>
+<doc>Re-enters and confirms the PIN on the B7b screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.164171" elapsed="0.001001"/>
+</kw>
+<kw name="Accept EULA And Tap Continue" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.166172" level="INFO">[ACTION] Select EULA acceptance checkbox on 'EULA Screen'.</msg>
+<arg>[ACTION] Select EULA acceptance checkbox on '${SCREEN_EULA}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.166172" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.166172" level="INFO">[ACTION] Tap 'Continue' button on 'EULA Screen'.</msg>
+<arg>[ACTION] Tap 'Continue' button on '${SCREEN_EULA}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.166172" elapsed="0.000999"/>
+</kw>
+<doc>Selects the EULA agreement checkbox and taps the Continue button on the EULA screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.165172" elapsed="0.001999"/>
+</kw>
+<kw name="Verify Subscription Selection R2 Screen Is Displayed" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.167171" level="INFO">[VERIFY] Expected Result 1: Verify 'R2 - Subscription Selection Screen' is displayed.</msg>
+<arg>[VERIFY] Expected Result 1: Verify '${SCREEN_R2}' is displayed.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.167171" elapsed="0.000999"/>
+</kw>
+<doc>Expected Result 1: Verifies that the Subscription Selection (R2) screen is displayed.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.167171" elapsed="0.000999"/>
+</kw>
+<kw name="Select Guest Access Radio Button On R2 Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.168170" level="INFO">[ACTION] Select 'Guest Access' radio button on 'R2 - Subscription Selection Screen'.</msg>
+<arg>[ACTION] Select 'Guest Access' radio button on '${SCREEN_R2}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.168170" elapsed="0.000000"/>
+</kw>
+<doc>Selects the 'Guest Access' radio button on the Subscription Selection (R2) screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.168170" elapsed="0.001001"/>
+</kw>
+<kw name="Verify Continue Button Is Enabled On R2 Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.169171" level="INFO">[VERIFY] Expected Result 2: Verify 'Continue' button is enabled on 'R2 - Subscription Selection Screen' (UXS-R: R2 -&gt; Annotation #7).</msg>
+<arg>[VERIFY] Expected Result 2: Verify 'Continue' button is enabled on '${SCREEN_R2}' (UXS-R: R2 -&gt; Annotation #7).</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.169171" elapsed="0.000000"/>
+</kw>
+<doc>Expected Result 2: Verifies that the 'Continue' button becomes enabled
+when the Guest Access radio button is selected (UXS-R: R2 -&gt; Annotation #7).</doc>
+<status status="PASS" start="2026-12-01T22:01:21.169171" elapsed="0.001001"/>
+</kw>
+<kw name="Tap Continue Button On R2 Screen" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.170172" level="INFO">[ACTION] Tap 'Continue' button on 'R2 - Subscription Selection Screen'.</msg>
+<arg>[ACTION] Tap 'Continue' button on '${SCREEN_R2}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.170172" elapsed="0.000000"/>
+</kw>
+<doc>Taps the enabled 'Continue' button on the Subscription Selection (R2) screen.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.170172" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Seat Claim API Call Is Skipped" owner="auth_subscription_keywords">
+<kw name="Verify API Call Was Skipped" owner="common_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.171172" level="INFO">[VERIFY] Assert 'Seat Claim API' call was skipped (not triggered).</msg>
+<arg>[VERIFY] Assert '${api_name}' call was skipped (not triggered).</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.171172" elapsed="0.001013"/>
+</kw>
+<arg>${API_SEAT_CLAIM}</arg>
+<doc>Verifies that the specified API endpoint was NOT invoked by the application.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.171172" elapsed="0.001013"/>
+</kw>
+<doc>Expected Result 3 (Part A): Verifies that the app skips calling the Seat Claim API
+when Guest Access is selected.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.171172" elapsed="0.001013"/>
+</kw>
+<kw name="Verify C1 Home Screen Is Displayed With Expected Options" owner="auth_subscription_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.172185" level="INFO">[VERIFY] Expected Result 3: Verify 'C1 - Home Screen' is displayed.</msg>
+<arg>[VERIFY] Expected Result 3: Verify '${SCREEN_C1}' is displayed.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.172185" elapsed="0.000987"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.173172" level="INFO">[VERIFY] Verify option 'Campaign Calibration Check' is displayed on 'C1 - Home Screen'.</msg>
+<arg>[VERIFY] Verify option '${option}' is displayed on '${SCREEN_C1}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.173172" elapsed="0.000000"/>
+</kw>
+<var name="${option}">Campaign Calibration Check</var>
+<status status="PASS" start="2026-12-01T22:01:21.173172" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.174172" level="INFO">[VERIFY] Verify option 'Analyze Equipment' is displayed on 'C1 - Home Screen'.</msg>
+<arg>[VERIFY] Verify option '${option}' is displayed on '${SCREEN_C1}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.174172" elapsed="0.001000"/>
+</kw>
+<var name="${option}">Analyze Equipment</var>
+<status status="PASS" start="2026-12-01T22:01:21.174172" elapsed="0.001000"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.175172" level="INFO">[VERIFY] Verify option 'History and Templates' is displayed on 'C1 - Home Screen'.</msg>
+<arg>[VERIFY] Verify option '${option}' is displayed on '${SCREEN_C1}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.175172" elapsed="0.000000"/>
+</kw>
+<var name="${option}">History and Templates</var>
+<status status="PASS" start="2026-12-01T22:01:21.175172" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.176171" level="INFO">[VERIFY] Verify option 'Scan Faults' is displayed on 'C1 - Home Screen'.</msg>
+<arg>[VERIFY] Verify option '${option}' is displayed on '${SCREEN_C1}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.176171" elapsed="0.000000"/>
+</kw>
+<var name="${option}">Scan Faults</var>
+<status status="PASS" start="2026-12-01T22:01:21.175172" elapsed="0.000999"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-01T22:01:21.177172" level="INFO">[VERIFY] Verify option 'Calibration Files' is displayed on 'C1 - Home Screen'.</msg>
+<arg>[VERIFY] Verify option '${option}' is displayed on '${SCREEN_C1}'.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.176171" elapsed="0.001001"/>
+</kw>
+<var name="${option}">Calibration Files</var>
+<status status="PASS" start="2026-12-01T22:01:21.176171" elapsed="0.001001"/>
+</iter>
+<var>${option}</var>
+<value>@{expected_options}</value>
+<status status="PASS" start="2026-12-01T22:01:21.173172" elapsed="0.004000"/>
+</for>
+<arg>@{EXPECTED_C1_GUEST_OPTIONS}</arg>
+<doc>Expected Result 3 (Part B): Verifies that the C1 Home screen is displayed
+with all expected menu options visible.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.172185" elapsed="0.004987"/>
+</kw>
+<doc>ID: 18653825
+Verify that the app skips the Seat Claim API call when the Guest Access option
+is selected on the Subscription Selection (R2) screen for a single-subscription user.
+UXS-R Reference: R2 -&gt; Annotation #7.</doc>
+<tag>Guest_Access</tag>
+<tag>ID_18653825</tag>
+<tag>R2</tag>
+<tag>Seat_Based_Login</tag>
+<tag>Single_Subscription</tag>
+<tag>Subscription_Selection</tag>
+<tag>TC_18406574_01</tag>
+<status status="PASS" start="2026-12-01T22:01:21.145662" elapsed="0.031510"/>
+</test>
+<doc>Test suite for Seat-Based Sign-In and Subscription Selection (R2) flows
+in Guidanz Diagnostic Toolkit (GDTK) PC Application.</doc>
+<status status="PASS" start="2026-12-01T22:01:21.128656" elapsed="0.050515"/>
+</suite>
+<status status="PASS" start="2026-12-01T22:01:21.124658" elapsed="0.056514"/>
+</suite>
+<status status="PASS" start="2026-12-01T22:01:21.082330" elapsed="0.100841"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Guest_Access</stat>
+<stat pass="1" fail="0" skip="0">ID_18653825</stat>
+<stat pass="1" fail="0" skip="0">R2</stat>
+<stat pass="1" fail="0" skip="0">Seat_Based_Login</stat>
+<stat pass="1" fail="0" skip="0">Single_Subscription</stat>
+<stat pass="1" fail="0" skip="0">Subscription_Selection</stat>
+<stat pass="1" fail="0" skip="0">TC_18406574_01</stat>
+</tag>
+<suite>
+<stat name="BST test" id="s1" pass="1" fail="0" skip="0">BST test</stat>
+<stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">BST test.Tests</stat>
+<stat name="Subscription Selection Tests" id="s1-s1-s1" pass="1" fail="0" skip="0">BST test.Tests.Subscription Selection Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
