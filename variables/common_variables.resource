@@ -1,7 +1,5 @@
 *** Variables ***
-# ==============================================================================
 # Common Application & Environment Variables (Shared Across Test Cases)
-# ==============================================================================
 ${APP_NAME}                             Guidanz Diagnostic Toolkit
 ${USER_PIN}                             258963
 
@@ -10,9 +8,18 @@ ${USER_ROLE_LOGGED_IN}                  Logged-in User
 ${USER_ROLE_REGISTERED}                 Registered User
 ${USER_ROLE_SRV}                        SRV User
 
-# Common Hardware Setups
-${SETUP_CONTROLLER_POWER}               Controller, Device with Power supply
-${SETUP_MOBILE_INLINE_ECM}              Mobile device, Inline 7/Inline Mini Adapter, Harness, Power supply and ECM Module
+# Common Hardware Setups (Lists)
+@{SETUP_CONTROLLER_POWER}
+...                                     Controller
+...                                     Device
+...                                     Power Supply
+
+@{SETUP_MOBILE_INLINE_ECM}
+...                                     Mobile Device
+...                                     Inline 7/Inline Mini Adapter
+...                                     Harness
+...                                     Power Supply
+...                                     ECM Module
 
 # Common Screen Identifiers (Used Across Multiple Test Cases)
 ${SCREEN_C1}                            C1 - Home Screen

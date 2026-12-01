@@ -6,7 +6,12 @@ Resource            ../resources/common_keywords.resource
 
 
 *** Variables ***
-${SETUP_MOBILE_INLINE_CORE2_ECM}    Mobile device, Inline 7/Inline Mini Adapter, Harness, Power supply and Core-2 ECM Module
+@{SETUP_MOBILE_INLINE_CORE2_ECM}
+...                                 Mobile Device
+...                                 Inline 7/Inline Mini Adapter
+...                                 Harness
+...                                 Power Supply
+...                                 Core-2 ECM Module
 
 ${SCREEN_DS1}                       DS1 - Add Faults to Diagnostic Session Screen
 ${SCREEN_DS2}                       DS2 - Diagnostic Session Faults Screen
@@ -15,46 +20,6 @@ ${SCREEN_DS4A}                      DS4a - Solution Details Screen
 ${SCREEN_DS4B}                      DS4b - Linked Solution Verification Screen
 ${SCREEN_DS4C}                      DS4c - Accessibility Checklist Screen
 ${SCREEN_DS4F}                      DS4f - Close Diagnostic Session Screen
-
-
-*** Test Cases ***
-TC_BuildStability Verify Diagnostic Session Functionality Via Add Faults To Diagnostic Session From F1
-    [Documentation]    TC_BuildStability : Verify diagnostic session functionality via
-    ...                "Add Faults to Diagnostic session" from F1.
-    ...                Note: Applicable for 6.1 builds and higher; applicable for Fault code, SPN FMI and PCode.
-    [Tags]    TC06    TC_BuildStability    Diagnostic_Session    F1    DS1    DS2    DS3    DS4a    DS4b    DS4c    DS4f
-
-    # Pre-requisites
-    Application Should Be Launched On Mobile Device
-    Hardware Connection Setup Should Be Ready    ${SETUP_MOBILE_INLINE_CORE2_ECM}
-    Internet Connection Should Be Available
-    User Should Be Signed In With Role    ${USER_ROLE_SRV}
-    Ensure Event Folder With Diagnostic Session Exists Via Analyze Equipment
-    Navigate Via History And Templates To DS1 From F1
-
-    # Steps 1-2 & Expected Result 1: Continue on DS1 -> DS2
-    Select Continue Button On DS1 Screen
-    User Should Be On Screen    ${SCREEN_DS2}
-
-    # Steps 3-5 & Expected Result 2: View Solutions on DS2 -> DS3
-    Click View Solutions Hyperlink On DS2 Screen
-    Ensure Solution List Is Displayed On DS3 Screen
-
-    # Steps 6-7 & Expected Result 3: Open a solution from DS3 -> DS4a
-    Click Available Solution Icon On DS3 Screen
-    User Should Be On Screen    ${SCREEN_DS4A}
-
-    # Steps 8-9 & Expected Result 4: Select linked solution on DS4a -> DS4b details
-    Select Linked Solution On DS4a Screen
-    Verify DS4b Screen Details And Default States
-
-    # Expected Result 5: Accessibility Checklist (DS4c)
-    Open Accessibility Checklist From DS4b Screen
-    User Should Be On Screen    ${SCREEN_DS4C}
-
-    # Expected Result 6: Close Diagnostic Session (DS4f)
-    Open Close Diagnostic Session From DS4b Screen
-    Verify DS4f Close Session Screen Details
 
 
 *** Keywords ***
@@ -122,3 +87,45 @@ Verify DS4f Close Session Screen Details
     User Should Be On Screen    ${SCREEN_DS4F}
     Log    [VERIFY] ER 6.a: Verify Title is displayed on '${SCREEN_DS4F}'.
     Log    [VERIFY] ER 6.b: Verify 'CLOSE THIS SESSION' section with description is displayed on '${SCREEN_DS4F}'.
+
+
+*** Test Cases ***
+TC_BuildStability Verify Diagnostic Session Functionality Via Add Faults To Diagnostic Session From F1
+    [Documentation]    TC_BuildStability : Verify diagnostic session functionality via
+    ...                "Add Faults to Diagnostic session" from F1.
+    ...                Note: Applicable for 6.1 builds and higher; applicable for Fault code, SPN FMI and PCode.
+    [Tags]    TC06    TC_BuildStability    Diagnostic_Session    F1    DS1    DS2    DS3    DS4a    DS4b    DS4c    DS4f
+
+    # Pre-requisites
+    Application Should Be Launched On Mobile Device
+    Hardware Connection Setup Should Be Ready    @{SETUP_MOBILE_INLINE_CORE2_ECM}
+    Internet Connection Should Be Available
+    User Should Be Signed In With Role    ${USER_ROLE_SRV}
+    Ensure Event Folder With Diagnostic Session Exists Via Analyze Equipment
+    Navigate Via History And Templates To DS1 From F1
+
+    # Steps 1-2 & Expected Result 1: Continue on DS1 -> DS2
+    Select Continue Button On DS1 Screen
+    User Should Be On Screen    ${SCREEN_DS2}
+
+    # Steps 3-5 & Expected Result 2: View Solutions on DS2 -> DS3
+    Click View Solutions Hyperlink On DS2 Screen
+    Ensure Solution List Is Displayed On DS3 Screen
+
+    # Steps 6-7 & Expected Result 3: Open a solution from DS3 -> DS4a
+    Click Available Solution Icon On DS3 Screen
+    User Should Be On Screen    ${SCREEN_DS4A}
+
+    # Steps 8-9 & Expected Result 4: Select linked solution on DS4a -> DS4b details
+    Select Linked Solution On DS4a Screen
+    Verify DS4b Screen Details And Default States
+
+    # Expected Result 5: Accessibility Checklist (DS4c)
+    Open Accessibility Checklist From DS4b Screen
+    User Should Be On Screen    ${SCREEN_DS4C}
+
+    # Expected Result 6: Close Diagnostic Session (DS4f)
+    Open Close Diagnostic Session From DS4b Screen
+    Verify DS4f Close Session Screen Details
+
+

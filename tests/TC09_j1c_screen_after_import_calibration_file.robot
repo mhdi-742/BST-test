@@ -24,36 +24,6 @@ ${IMPORT_CAL_DATE_EXAMPLE}          Imported on 30 August 2021
 @{J1C_MENU_OPTIONS}
 ...                                 Smart Services
 
-
-*** Test Cases ***
-Verify App Displays J1c Screen After Import Calibration File Process Is Completed
-    [Documentation]    Verify app displays J1c screen with expected title, subsections, hierarchy (acs04),
-    ...                ascending ECM codes, unchecked checkboxes, 3-dot menus, import date (acs04/acs05),
-    ...                Q11d comments (acs14), navigation icons, and menu options after calibration import completes.
-    [Tags]    TC09    Calibration    Import_Calibration    Q11d    J13a    J1a    J1c
-
-    # Pre-requisites
-    Application Should Be Installed And Launched
-    Internet Connection Should Be Available
-    Hardware Connection Setup Should Be Ready    ${SETUP_CONTROLLER_POWER}
-    User Should Be Signed In With Role    ${USER_ROLE_LOGGED_IN}
-    Ensure Exported Calibration Zip Contains Same PID Calibration Files    ${IMPORT_CAL_ZIP_ECM_CODE}
-    User Should Be On Screen    ${SCREEN_Q11D}
-
-    # Steps 1-5: Enter comments on Q11d, click Import, monitor J13a until completion and dismissal
-    Enter Import Comments On Q11d Screen    ${IMPORT_CAL_COMMENT}
-    Click Import Button On Q11d Screen
-    Wait For Calibration Import To Complete And Dismiss J13a Screen
-
-    # Steps 6-8 & Expected Result 1: Select part number row on J1a and verify J1c screen details (1.a - 1.k)
-    Click Part Number Row On J1a Screen    ${IMPORT_CAL_PART_NUMBER}
-    Verify J1c Screen Details After Calibration Import    ${IMPORT_CAL_COMMENT}    @{J1C_SUBSECTIONS}
-
-    # Steps 9-10 & Expected Result 2: Open menu on J1c and verify menu options
-    Click Menu Icon On Current Screen
-    Verify Menu Items Are Displayed    @{J1C_MENU_OPTIONS}
-
-
 *** Keywords ***
 Ensure Exported Calibration Zip Contains Same PID Calibration Files
     [Documentation]    Pre-requisite: Confirms exported calibration zip contains calibration files of same PID (e.g., CL10008.01).
@@ -99,3 +69,35 @@ Verify J1c Screen Details After Calibration Import
     Log    [VERIFY] ER 1.i: Back button is displayed.
     Log    [VERIFY] ER 1.j: Search icon is displayed next to page title.
     Log    [VERIFY] ER 1.k: Menu icon is displayed.
+
+
+
+*** Test Cases ***
+Verify App Displays J1c Screen After Import Calibration File Process Is Completed
+    [Documentation]    Verify app displays J1c screen with expected title, subsections, hierarchy (acs04),
+    ...                ascending ECM codes, unchecked checkboxes, 3-dot menus, import date (acs04/acs05),
+    ...                Q11d comments (acs14), navigation icons, and menu options after calibration import completes.
+    [Tags]    TC09    Calibration    Import_Calibration    Q11d    J13a    J1a    J1c
+
+    # Pre-requisites
+    Application Should Be Installed And Launched
+    Internet Connection Should Be Available
+    Hardware Connection Setup Should Be Ready    @{SETUP_CONTROLLER_POWER}
+    User Should Be Signed In With Role    ${USER_ROLE_LOGGED_IN}
+    Ensure Exported Calibration Zip Contains Same PID Calibration Files    ${IMPORT_CAL_ZIP_ECM_CODE}
+    User Should Be On Screen    ${SCREEN_Q11D}
+
+    # Steps 1-5: Enter comments on Q11d, click Import, monitor J13a until completion and dismissal
+    Enter Import Comments On Q11d Screen    ${IMPORT_CAL_COMMENT}
+    Click Import Button On Q11d Screen
+    Wait For Calibration Import To Complete And Dismiss J13a Screen
+
+    # Steps 6-8 & Expected Result 1: Select part number row on J1a and verify J1c screen details (1.a - 1.k)
+    Click Part Number Row On J1a Screen    ${IMPORT_CAL_PART_NUMBER}
+    Verify J1c Screen Details After Calibration Import    ${IMPORT_CAL_COMMENT}    @{J1C_SUBSECTIONS}
+
+    # Steps 9-10 & Expected Result 2: Open menu on J1c and verify menu options
+    Click Menu Icon On Current Screen
+    Verify Menu Items Are Displayed    @{J1C_MENU_OPTIONS}
+
+

@@ -7,7 +7,9 @@ Resource            ../resources/common_keywords.resource
 
 *** Variables ***
 ${USER_ROLE_GLOBAL_IA_SRV_CMP}      Global IA+SRV+CMP User
-${SETUP_CONTROLLER_GUIDANZ}         Controller connected with Guidanz application
+@{SETUP_CONTROLLER_GUIDANZ}
+...                                 Controller
+...                                 Guidanz Application
 ${SCREEN_R1}                        R1 - Settings / Feedback Screen
 
 ${API_MANAGE_EFPA_METRICS}          manage-efpa-metrics
@@ -36,47 +38,6 @@ ${IDLE_WAIT_DURATION}               5 minutes
 ...                                 ECMName
 ...                                 ESN
 ...                                 OSVersion
-
-
-*** Test Cases ***
-TC_11502978_12874436_15 Verify App Starts Uploading Performance Metrics Data To Cloud After App Is Relaunched For Global User
-    [Documentation]    TC_11502978_12874436_15: Verify app starts uploading performance metrics data
-    ...                to cloud after app is relaunched for global user.
-    ...                IMP NOTE: Execute this test case on both staging and production build.
-    [Tags]    TC07    TC_11502978_12874436_15    Performance_Metrics    EFPA    Cloud_Upload    Global_User    Staging_And_Prod
-
-    # Pre-requisites
-    Application Should Be Launched On Mobile Device
-    Hardware Connection Setup Should Be Ready    ${SETUP_CONTROLLER_GUIDANZ}
-    Ensure TIS Is In Supported TIS ID Array
-    Internet Connection Should Be Available
-    Start API Call Monitoring
-    User Should Be Signed In With Role    ${USER_ROLE_GLOBAL_IA_SRV_CMP}
-    Navigate To B22 Screen Via Analyze Equipment
-
-    # Steps 1-3 & Expected Result 1: Idle collection, share & decrypt feedback log, verify metrics NOT sent/logged yet
-    Keep Application Idle And Wait    ${IDLE_WAIT_DURATION}
-    Ensure App Starts Collecting Performance Metrics Data
-    Share And Decrypt Guidanz Feedback Log From R1 Screen    ${LOG_DECRYPTER_TOOL}
-    Verify EFPA Metrics Parameters Are Not Sent Or Logged Before Relaunch    @{EFPA_METRICS_PARAMETERS}
-
-    # Steps 4-7: Kill, relaunch, unlock user, record relaunch timestamp
-    Kill Application
-    Relaunch Application
-    Unlock Application With User PIN    ${USER_PIN}
-    ${relaunch_time}=    Record App Relaunch Timestamp
-
-    # Steps 8-10: Return to B22, verify metrics collection & DataExchange AWS API cloud upload retry
-    Navigate To B22 Screen Via Analyze Equipment
-    Ensure App Starts Collecting Performance Metrics Data
-    Verify App Calls DataExchange AWS API And Retries Metrics Upload
-
-    # Steps 11-13 & Expected Results 2-3: Share & decrypt log, verify EFPA parameters logged at relaunch interval
-    Share And Decrypt Guidanz Feedback Log From R1 Screen    ${LOG_DECRYPTER_TOOL}
-    Open Decrypted Feedback Log File
-    Verify EFPA Metrics Parameters Are Logged After Relaunch Timestamp    ${relaunch_time}    @{EFPA_METRICS_PARAMETERS}
-    Verify Cloud Upload Completion In Feedback Log
-
 
 *** Keywords ***
 Ensure TIS Is In Supported TIS ID Array
@@ -137,3 +98,46 @@ Verify EFPA Metrics Parameters Are Logged After Relaunch Timestamp
 Verify Cloud Upload Completion In Feedback Log
     [Documentation]    Expected Result 3: Verifies cloud upload confirmation in decrypted log (exact wording clipped in screenshot).
     Log    [VERIFY] Expected Result 3: Verify performance metrics cloud upload success details in decrypted feedback log.
+
+
+
+*** Test Cases ***
+TC_11502978_12874436_15 Verify App Starts Uploading Performance Metrics Data To Cloud After App Is Relaunched For Global User
+    [Documentation]    TC_11502978_12874436_15: Verify app starts uploading performance metrics data
+    ...                to cloud after app is relaunched for global user.
+    ...                IMP NOTE: Execute this test case on both staging and production build.
+    [Tags]    TC07    TC_11502978_12874436_15    Performance_Metrics    EFPA    Cloud_Upload    Global_User    Staging_And_Prod
+
+    # Pre-requisites
+    Application Should Be Launched On Mobile Device
+    Hardware Connection Setup Should Be Ready    @{SETUP_CONTROLLER_GUIDANZ}
+    Ensure TIS Is In Supported TIS ID Array
+    Internet Connection Should Be Available
+    Start API Call Monitoring
+    User Should Be Signed In With Role    ${USER_ROLE_GLOBAL_IA_SRV_CMP}
+    Navigate To B22 Screen Via Analyze Equipment
+
+    # Steps 1-3 & Expected Result 1: Idle collection, share & decrypt feedback log, verify metrics NOT sent/logged yet
+    Keep Application Idle And Wait    ${IDLE_WAIT_DURATION}
+    Ensure App Starts Collecting Performance Metrics Data
+    Share And Decrypt Guidanz Feedback Log From R1 Screen    ${LOG_DECRYPTER_TOOL}
+    Verify EFPA Metrics Parameters Are Not Sent Or Logged Before Relaunch    @{EFPA_METRICS_PARAMETERS}
+
+    # Steps 4-7: Kill, relaunch, unlock user, record relaunch timestamp
+    Kill Application
+    Relaunch Application
+    Unlock Application With User PIN    ${USER_PIN}
+    ${relaunch_time}=    Record App Relaunch Timestamp
+
+    # Steps 8-10: Return to B22, verify metrics collection & DataExchange AWS API cloud upload retry
+    Navigate To B22 Screen Via Analyze Equipment
+    Ensure App Starts Collecting Performance Metrics Data
+    Verify App Calls DataExchange AWS API And Retries Metrics Upload
+
+    # Steps 11-13 & Expected Results 2-3: Share & decrypt log, verify EFPA parameters logged at relaunch interval
+    Share And Decrypt Guidanz Feedback Log From R1 Screen    ${LOG_DECRYPTER_TOOL}
+    Open Decrypted Feedback Log File
+    Verify EFPA Metrics Parameters Are Logged After Relaunch Timestamp    ${relaunch_time}    @{EFPA_METRICS_PARAMETERS}
+    Verify Cloud Upload Completion In Feedback Log
+
+

@@ -27,41 +27,6 @@ ${EMAIL_CLIENT_GMAIL}       Gmail
 ...                         Advanced Features
 ...                         Multi-level ECM Security
 
-
-*** Test Cases ***
-TC_BuildStability_12330098 Verify Section In Image CSV File
-    [Documentation]    TC_BuildStability_12330098:- Verify section in image CSV file.
-    ...                Note: Individual feature data verification is not mandatory for expected result #2.
-    [Tags]    TC10    TC_BuildStability_12330098    TC_BuildStability    Image_CSV    ECM_Image    Export    V2h    C3    Z4c
-
-    # Pre-requisites
-    Application Should Be Installed On Mobile Device
-    Hardware Connection Setup Should Be Ready    ${SETUP_MOBILE_INLINE_ECM}
-    Ensure ECM Is Downgraded
-    User Should Be Signed In With Role    ${USER_ROLE_SRV}
-    User Should Be On J4 Screen Via Check For Calibration Updates
-    ${created_image_name}=    Create Image Via Chyron And Note Image Name    ${SAMPLE_IMAGE_NAME}
-    Verify Created Image Is Displayed On V2h Screen    ${created_image_name}
-
-    # Steps 1-3: Open created image from V2h via V2b dialog to C3 Image view
-    Click Arrow Of Created Image On V2h Screen    ${created_image_name}
-    Click Continue Button On V2b Dialog
-    User Should Be On Screen    ${SCREEN_C3}
-
-    # Steps 4-6 & Expected Result 1: Share CSV over email via Gmail and verify attachment name on Z4c
-    Click Chyron Share Icon On C3 Image View Screen
-    Click Send CSV Over Email On Z1 Screen
-    Select Email Client Option On Z1a Screen    ${EMAIL_CLIENT_GMAIL}
-    Verify CSV Attachment Matches Image Name On Z4c Screen    ${created_image_name}
-
-    # Steps 7-9 & Expected Results 2-4: Send email, export CSV locally, open and verify section order & blank lines
-    Send CSV File To Cummins Email    ${CUMMINS_EMAIL_ID}
-    Export CSV File To Local Machine And Open    ${created_image_name}
-    Verify CSV Sections Appear In Expected Order    @{EXPECTED_IMAGE_CSV_SECTIONS}
-    Verify Two Blank Lines Between CSV Sections
-    Verify One Blank Line Between Section Name And Section Data
-
-
 *** Keywords ***
 Ensure ECM Is Downgraded
     [Documentation]    Pre-requisite: Confirms connected ECM is downgraded.
@@ -137,3 +102,40 @@ Verify Two Blank Lines Between CSV Sections
 Verify One Blank Line Between Section Name And Section Data
     [Documentation]    Expected Result 4: Verifies CSV has one blank space between section name and its data.
     Log    [VERIFY] Expected Result 4: Verify CSV has one blank space between section name and the data within that section.
+
+
+
+*** Test Cases ***
+TC_BuildStability_12330098 Verify Section In Image CSV File
+    [Documentation]    TC_BuildStability_12330098:- Verify section in image CSV file.
+    ...                Note: Individual feature data verification is not mandatory for expected result #2.
+    [Tags]    TC10    TC_BuildStability_12330098    TC_BuildStability    Image_CSV    ECM_Image    Export    V2h    C3    Z4c
+
+    # Pre-requisites
+    Application Should Be Installed On Mobile Device
+    Hardware Connection Setup Should Be Ready    @{SETUP_MOBILE_INLINE_ECM}
+    Ensure ECM Is Downgraded
+    User Should Be Signed In With Role    ${USER_ROLE_SRV}
+    User Should Be On J4 Screen Via Check For Calibration Updates
+    ${created_image_name}=    Create Image Via Chyron And Note Image Name    ${SAMPLE_IMAGE_NAME}
+    Verify Created Image Is Displayed On V2h Screen    ${created_image_name}
+
+    # Steps 1-3: Open created image from V2h via V2b dialog to C3 Image view
+    Click Arrow Of Created Image On V2h Screen    ${created_image_name}
+    Click Continue Button On V2b Dialog
+    User Should Be On Screen    ${SCREEN_C3}
+
+    # Steps 4-6 & Expected Result 1: Share CSV over email via Gmail and verify attachment name on Z4c
+    Click Chyron Share Icon On C3 Image View Screen
+    Click Send CSV Over Email On Z1 Screen
+    Select Email Client Option On Z1a Screen    ${EMAIL_CLIENT_GMAIL}
+    Verify CSV Attachment Matches Image Name On Z4c Screen    ${created_image_name}
+
+    # Steps 7-9 & Expected Results 2-4: Send email, export CSV locally, open and verify section order & blank lines
+    Send CSV File To Cummins Email    ${CUMMINS_EMAIL_ID}
+    Export CSV File To Local Machine And Open    ${created_image_name}
+    Verify CSV Sections Appear In Expected Order    @{EXPECTED_IMAGE_CSV_SECTIONS}
+    Verify Two Blank Lines Between CSV Sections
+    Verify One Blank Line Between Section Name And Section Data
+
+

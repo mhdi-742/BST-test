@@ -28,9 +28,11 @@ Internet Connection Should Be Available
     Log    [PRE-REQ] Verify active internet connection is available.
 
 Hardware Connection Setup Should Be Ready
-    [Documentation]    Verifies required physical hardware setup (device, adapter, harness, power supply, controller/ECM).
-    [Arguments]    ${setup_description}
-    Log    [PRE-REQ] Verify hardware connection setup is ready: ${setup_description}.
+    [Documentation]    Verifies each required physical hardware component is properly connected and ready.
+    [Arguments]    @{hardware_components}
+    FOR    ${component}    IN    @{hardware_components}
+        Log    [PRE-REQ] Verify hardware component is connected and ready: '${component}'.
+    END
 
 User Should Be Signed In With Role
     [Documentation]    Verifies user is signed in with the specified subscription/account role.

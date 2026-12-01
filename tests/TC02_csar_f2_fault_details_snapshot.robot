@@ -6,7 +6,12 @@ Resource            ../resources/common_keywords.resource
 
 
 *** Variables ***
-${SETUP_CSAR_MODULE}        Device, Adapter, Harness with Power supply and CSAR Module
+@{SETUP_CSAR_MODULE}
+...                         Device
+...                         Adapter
+...                         Harness
+...                         Power Supply
+...                         CSAR Module
 ${SCREEN_B24}               B24 - Equipment Make Screen
 ${SCREEN_B26}               B26 - Equipment Model Screen
 ${SCREEN_F2}                F2 - Fault Details Screen
@@ -21,13 +26,13 @@ ${CSAR_RECORD_NUMBER}       0x05
 @{EXPECTED_F2_CSAR_FIELDS}
 ...                         Fault Name
 ...                         Fault Description
-...                         Fault State (active/inactive)
+...                         Fault State 
 ...                         SPN ID from Service Fault Codes.xls
 ...                         FMI ID from Service Fault Codes.xls
 ...                         Count from occurrence
-...                         ECM Time (Key on Time) [If available]
-...                         Engine Hours [If available]
-...                         Keyoffs [If available]
+...                         ECM Time 
+...                         Engine Hours 
+...                         Keyoffs 
 
 @{EXPECTED_F2_MENU_ITEMS}
 ...                         Dashboard
@@ -35,47 +40,6 @@ ${CSAR_RECORD_NUMBER}       0x05
 ...                         Contact Cummins
 ...                         Settings
 
-
-*** Test Cases ***
-TC_5103885_17051334_15 Verify F2 Screen For Fault Having Snapshot Of CSAR Module
-    [Documentation]    ID: 6747579
-    ...                Verify F2 screen (Fault Details) for a fault having a snapshot read from a CSAR module,
-    ...                including ISO 14229-1 occurrence count, snapshot parameters with First/Last columns,
-    ...                menu options, and Back navigation to F1.
-    [Tags]    TC02    ID_6747579    TC_5103885_17051334_15    Faults    F1    F2    CSAR    Snapshot
-
-    # Pre-requisites
-    Application Should Be Installed And Launched
-    Internet Connection Should Be Available
-    Hardware Connection Setup Should Be Ready    ${SETUP_CSAR_MODULE}
-    User Should Be Signed In With Role    ${USER_ROLE_REGISTERED}
-    User Should Be On Screen    ${SCREEN_C1}
-
-    # Steps 1-4: Analyze Equipment, connect adapter, complete data intake to C2
-    Select Option On C1 Home Screen    Analyze Equipment
-    Connect Adapter On Device    B2 for Android and B4 on iOS
-    User Should Be On Screen    ${SCREEN_B22}
-    Complete Data Intake Process
-    User Should Be On Screen    ${SCREEN_C2}
-
-    # Steps 5-8: Select CSAR Engine#1 -> C3 -> Faults -> F1
-    Select CSAR Engine On C2 Screen    ${CSAR_ENGINE_NAME}    ${CSAR_SERIAL_SPID}
-    User Should Be On Screen    ${SCREEN_C3}
-    Select Faults Option On C3 Dashboard
-    User Should Be On Screen    ${SCREEN_F1}
-
-    # Step 9 & Expected Results 1-6: Open Fault Details (F2) and verify CSAR snapshot & menu
-    Tap Fault Row Having Snapshot On F1 Screen
-    Verify F2 Fault Details Screen Fields Read From CSAR    @{EXPECTED_F2_CSAR_FIELDS}
-    Verify All Supported CSAR Fault Snapshot Parameters Are Included
-    Verify First And Last Columns Are Displayed For Snapshot Parameters
-    Click Menu Icon On Current Screen
-    Verify Menu Items Are Displayed    @{EXPECTED_F2_MENU_ITEMS}
-    Verify Additional F2 Snapshot Details
-
-    # Step 10 & Expected Result 7: Navigate back from F2 to F1
-    Click Back Arrow On F2 Screen
-    User Should Be On Screen    ${SCREEN_F1}
 
 
 *** Keywords ***
@@ -121,3 +85,48 @@ Verify Additional F2 Snapshot Details
 Click Back Arrow On F2 Screen
     [Documentation]    Clicks the Back arrow on F2 to return to F1.
     Log    [ACTION] Click Back arrow on '${SCREEN_F2}'.
+
+
+
+*** Test Cases ***
+TC_5103885_17051334_15 Verify F2 Screen For Fault Having Snapshot Of CSAR Module
+    [Documentation]    ID: 6747579
+    ...                Verify F2 screen (Fault Details) for a fault having a snapshot read from a CSAR module,
+    ...                including ISO 14229-1 occurrence count, snapshot parameters with First/Last columns,
+    ...                menu options, and Back navigation to F1.
+    [Tags]    TC02    ID_6747579    TC_5103885_17051334_15  
+
+    # Pre-requisites
+    Application Should Be Installed And Launched
+    Internet Connection Should Be Available
+    Hardware Connection Setup Should Be Ready    @{SETUP_CSAR_MODULE}
+    User Should Be Signed In With Role    ${USER_ROLE_REGISTERED}
+    User Should Be On Screen    ${SCREEN_C1}
+
+    # Steps 1-4: Analyze Equipment, connect adapter, complete data intake to C2
+    Select Option On C1 Home Screen    Analyze Equipment
+    Connect Adapter On Device    B2 for Android and B4 on iOS
+    User Should Be On Screen    ${SCREEN_B22}
+    Complete Data Intake Process
+    User Should Be On Screen    ${SCREEN_C2}
+
+    # Steps 5-8: Select CSAR Engine#1 -> C3 -> Faults -> F1
+    Select CSAR Engine On C2 Screen    ${CSAR_ENGINE_NAME}    ${CSAR_SERIAL_SPID}
+    User Should Be On Screen    ${SCREEN_C3}
+    Select Faults Option On C3 Dashboard
+    User Should Be On Screen    ${SCREEN_F1}
+
+    # Step 9 & Expected Results 1-6: Open Fault Details (F2) and verify CSAR snapshot & menu
+    Tap Fault Row Having Snapshot On F1 Screen
+    Verify F2 Fault Details Screen Fields Read From CSAR    @{EXPECTED_F2_CSAR_FIELDS}
+    Verify All Supported CSAR Fault Snapshot Parameters Are Included
+    Verify First And Last Columns Are Displayed For Snapshot Parameters
+    Click Menu Icon On Current Screen
+    Verify Menu Items Are Displayed    @{EXPECTED_F2_MENU_ITEMS}
+    Verify Additional F2 Snapshot Details
+
+    # Step 10 & Expected Result 7: Navigate back from F2 to F1
+    Click Back Arrow On F2 Screen
+    User Should Be On Screen    ${SCREEN_F1}
+
+

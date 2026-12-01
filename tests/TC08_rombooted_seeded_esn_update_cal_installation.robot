@@ -6,7 +6,9 @@ Resource            ../resources/common_keywords.resource
 
 
 *** Variables ***
-${SETUP_GTIS_CONTROLLER}        Device with GTIS4.x or GTIS5.x controller
+@{SETUP_GTIS_CONTROLLER}
+...                             Device
+...                             GTIS4.x or GTIS5.x Controller
 
 ${SCREEN_B22JA}                 B22ja - ROM-Booted ESN Entry Screen
 ${SCREEN_Q9V}                   Q9v - ROM-Booted Calibration Process Screen
@@ -36,42 +38,6 @@ ${ROMBOOT_J4_STATUS_DESC}       ECM code installed successfully
 @{ROMBOOT_CAL_LOG_HEADERS}
 ...                             ESN (Checked for Campaign) - Engine Serial Number
 ...                             SMN - Service Model Name or Marketing Name
-
-
-*** Test Cases ***
-TC_15363288_16303538_04 Verify ESN Entry Is Updated For ROM-Booted Or Seeded Controller When User Completes Cal Installation
-    [Documentation]    TC_15363288_16303538_04: Verify that ESN entry is updated for ROM-Booted
-    ...                or Seeded controller when user completes the calibration installation.
-    [Tags]    TC08    TC_15363288_16303538_04    Calibration    ROM_Booted    Seeded_Controller    ESN_Update    GTIS
-
-    # Pre-requisites
-    Application Should Be Installed And Launched
-    Hardware Connection Setup Should Be Ready    ${SETUP_GTIS_CONTROLLER}
-    Internet Connection Should Be Available
-    Start API Call Monitoring
-    User Should Be Signed In With Role    ${USER_ROLE_LOGGED_IN}
-    User Should Be On Screen    ${SCREEN_C1}
-    Ensure ECM Is ROM-Booted Non Recovery Module
-
-    # Step 1 & Expected Result 1: Analyze Equipment, connect, verify ROM-Booted Device (C002) on C2
-    Analyze Equipment And Complete Connection To ROM-Booted Module
-    Verify ROM-Booted Device Is Displayed On C2 Screen
-
-    # Steps 2-5: Click reveal arrow on C2, enter different valid ESN on B22ja, validate MMAC & BO Library
-    Click Reveal Arrow For ROM-Booted Device On C2 Screen
-    Enter Valid Different ESN On B22ja Screen And Continue    ${ROMBOOT_USER_ESN}
-    Verify MMAC ESN Validation And BO Library Call
-
-    # Steps 6-7 & Expected Result 2: Begin Process on Q9v and verify J7 Preparing to Download ECM Code
-    Click Begin Process On Q9v Screen
-    Verify J7 Screen Loads With Preparing To Download ECM Code Process
-
-    # Step 8+ & Expected Results 3-5: Compatibility check on J7a, complete install (4 steps + Key on-off),
-    # verify J4 Up to Date (msg ID 'c') and Calibration Log File ESN/SMN headers
-    Verify Compatibility Check On J7a And Complete Calibration Installation    @{ROMBOOT_INSTALL_STEPS}
-    Verify J4 Screen Displays Up To Date Message ID C
-    Verify Calibration Log File Header Contains Updated ESN And SMN    @{ROMBOOT_CAL_LOG_HEADERS}
-
 
 *** Keywords ***
 Ensure ECM Is ROM-Booted Non Recovery Module
@@ -139,3 +105,41 @@ Verify Calibration Log File Header Contains Updated ESN And SMN
     FOR    ${header}    IN    @{expected_headers}
         Log    [VERIFY] Verify header contains '${header}'.
     END
+
+
+
+*** Test Cases ***
+TC_15363288_16303538_04 Verify ESN Entry Is Updated For ROM-Booted Or Seeded Controller When User Completes Cal Installation
+    [Documentation]    TC_15363288_16303538_04: Verify that ESN entry is updated for ROM-Booted
+    ...                or Seeded controller when user completes the calibration installation.
+    [Tags]    TC08    TC_15363288_16303538_04    Calibration    ROM_Booted    Seeded_Controller    ESN_Update    GTIS
+
+    # Pre-requisites
+    Application Should Be Installed And Launched
+    Hardware Connection Setup Should Be Ready    @{SETUP_GTIS_CONTROLLER}
+    Internet Connection Should Be Available
+    Start API Call Monitoring
+    User Should Be Signed In With Role    ${USER_ROLE_LOGGED_IN}
+    User Should Be On Screen    ${SCREEN_C1}
+    Ensure ECM Is ROM-Booted Non Recovery Module
+
+    # Step 1 & Expected Result 1: Analyze Equipment, connect, verify ROM-Booted Device (C002) on C2
+    Analyze Equipment And Complete Connection To ROM-Booted Module
+    Verify ROM-Booted Device Is Displayed On C2 Screen
+
+    # Steps 2-5: Click reveal arrow on C2, enter different valid ESN on B22ja, validate MMAC & BO Library
+    Click Reveal Arrow For ROM-Booted Device On C2 Screen
+    Enter Valid Different ESN On B22ja Screen And Continue    ${ROMBOOT_USER_ESN}
+    Verify MMAC ESN Validation And BO Library Call
+
+    # Steps 6-7 & Expected Result 2: Begin Process on Q9v and verify J7 Preparing to Download ECM Code
+    Click Begin Process On Q9v Screen
+    Verify J7 Screen Loads With Preparing To Download ECM Code Process
+
+    # Step 8+ & Expected Results 3-5: Compatibility check on J7a, complete install (4 steps + Key on-off),
+    # verify J4 Up to Date (msg ID 'c') and Calibration Log File ESN/SMN headers
+    Verify Compatibility Check On J7a And Complete Calibration Installation    @{ROMBOOT_INSTALL_STEPS}
+    Verify J4 Screen Displays Up To Date Message ID C
+    Verify Calibration Log File Header Contains Updated ESN And SMN    @{ROMBOOT_CAL_LOG_HEADERS}
+
+

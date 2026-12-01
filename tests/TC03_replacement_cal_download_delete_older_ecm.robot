@@ -17,43 +17,6 @@ ${OLDER_ECM_CODE}               XX10001.02
 ${REPLACEMENT_ECM_CODE}         YY20002.03
 
 
-*** Test Cases ***
-Verify App Downloads Replacement Cal File And Deletes Older ECM Code File When IsCalibrationRevisionAvailable API Responds With StatusCode 04
-    [Documentation]    Verify app downloads replacement calibration file and deletes older ECM Code file
-    ...                when IsCalibrationRevisionAvailable() API responds with statusCode=04.
-    [Tags]    TC03    Calibration    Replacement_Calibration    IsCalibrationRevisionAvailable    StatusCode_04    J4    R12c
-
-    # Pre-requisites
-    Application Should Be Installed And Launched
-    Internet Connection Should Be Available
-    Start API Call Monitoring
-    Hardware Connection Setup Should Be Ready    ${SETUP_CONTROLLER_POWER}
-    User Should Be Signed In With Role    ${USER_ROLE_REGISTERED}
-    Ensure ESN Is Under Campaign
-    Ensure ECM Is Downgraded With Replacement Calibration Available On Web    ${OLDER_ECM_CODE}    ${REPLACEMENT_ECM_CODE}
-    Ensure Device Has No Preexisting Calibration Or Rule Files
-    User Should Be On Screen    ${SCREEN_C1}
-
-    # Steps 1-4 & Expected Result 1: Check calibration updates, verify statusCode=04 & J4 messages
-    Select Option On C1 Home Screen    Check for Calibration Updates
-    Click Begin Process On Q9a Screen
-    Verify IsCalibrationRevisionAvailable API Returns Replacement Details    ${CAL_STATUS_CODE_REPLACEMENT}
-    Verify J4 Screen Calibration Messages Before Download
-
-    # Step 5 & Expected Result 1.d: Download replacement ECM Code on J4h
-    Click Download ECM Code Button On J4h Screen
-    Verify New ECM Code Ready To Install On J4 Screen
-
-    # Step 6 & Expected Result 2: Verify only replacement calibration exists on R12c
-    Navigate To R12c Screen
-    Verify Only Replacement Calibration Is Displayed On R12c Screen    ${REPLACEMENT_ECM_CODE}    ${OLDER_ECM_CODE}
-
-    # Step 7 & Expected Results 3-4: Verify older ECM Code files deleted in device storage
-    Navigate To Device Storage
-    Verify Older ECM Code Files Are Deleted From Device Storage    ${OLDER_ECM_CODE}
-    Verify Replacement Calibration Files Remain Valid In Device Storage    ${REPLACEMENT_ECM_CODE}
-
-
 *** Keywords ***
 Ensure ESN Is Under Campaign
     [Documentation]    Pre-requisite: Confirms connected engine ESN is under Campaign.
@@ -118,3 +81,42 @@ Verify Replacement Calibration Files Remain Valid In Device Storage
     [Documentation]    Expected Result 4: Verifies replacement calibration storage state (exact wording clipped in screenshot).
     [Arguments]    ${replacement_code}=${REPLACEMENT_ECM_CODE}
     Log    [VERIFY] Expected Result 4: Verify expected files for replacement calibration '${replacement_code}' are present in device storage.
+
+
+*** Test Cases ***
+Verify App Downloads Replacement Cal File And Deletes Older ECM Code File When IsCalibrationRevisionAvailable API Responds With StatusCode 04
+    [Documentation]    Verify app downloads replacement calibration file and deletes older ECM Code file
+    ...                when IsCalibrationRevisionAvailable() API responds with statusCode=04.
+    [Tags]    TC03    Calibration    Replacement_Calibration    IsCalibrationRevisionAvailable    StatusCode_04    J4    R12c
+
+    # Pre-requisites
+    Application Should Be Installed And Launched
+    Internet Connection Should Be Available
+    Start API Call Monitoring
+    Hardware Connection Setup Should Be Ready    @{SETUP_CONTROLLER_POWER}
+    User Should Be Signed In With Role    ${USER_ROLE_REGISTERED}
+    Ensure ESN Is Under Campaign
+    Ensure ECM Is Downgraded With Replacement Calibration Available On Web    ${OLDER_ECM_CODE}    ${REPLACEMENT_ECM_CODE}
+    Ensure Device Has No Preexisting Calibration Or Rule Files
+    User Should Be On Screen    ${SCREEN_C1}
+
+    # Steps 1-4 & Expected Result 1: Check calibration updates, verify statusCode=04 & J4 messages
+    Select Option On C1 Home Screen    Check for Calibration Updates
+    Click Begin Process On Q9a Screen
+    Verify IsCalibrationRevisionAvailable API Returns Replacement Details    ${CAL_STATUS_CODE_REPLACEMENT}
+    Verify J4 Screen Calibration Messages Before Download
+
+    # Step 5 & Expected Result 1.d: Download replacement ECM Code on J4h
+    Click Download ECM Code Button On J4h Screen
+    Verify New ECM Code Ready To Install On J4 Screen
+
+    # Step 6 & Expected Result 2: Verify only replacement calibration exists on R12c
+    Navigate To R12c Screen
+    Verify Only Replacement Calibration Is Displayed On R12c Screen    ${REPLACEMENT_ECM_CODE}    ${OLDER_ECM_CODE}
+
+    # Step 7 & Expected Results 3-4: Verify older ECM Code files deleted in device storage
+    Navigate To Device Storage
+    Verify Older ECM Code Files Are Deleted From Device Storage    ${OLDER_ECM_CODE}
+    Verify Replacement Calibration Files Remain Valid In Device Storage    ${REPLACEMENT_ECM_CODE}
+
+
